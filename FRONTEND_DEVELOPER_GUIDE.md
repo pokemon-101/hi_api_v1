@@ -10,14 +10,21 @@ This guide is specifically for frontend developers who want to integrate the Ani
 
 ### **API Base URL**
 ```javascript
-const API_BASE_URL = 'https://your-app-name.railway.app/api';
+const API_BASE_URL = 'https://aniwatch-api-v1a6.onrender.com/api';
 ```
 
 ### **Test the API First**
 Before integrating, test these URLs in your browser:
-- **Health Check**: `https://your-app-name.railway.app/api/health`
-- **Documentation**: `https://your-app-name.railway.app/api`
-- **Sample Data**: `https://your-app-name.railway.app/api/homepage`
+- **Health Check**: `https://aniwatch-api-v1a6.onrender.com/api/health`
+- **Documentation**: `https://aniwatch-api-v1a6.onrender.com/api`
+- **Sample Data**: `https://aniwatch-api-v1a6.onrender.com/api/homepage`
+
+### **✅ CORS Verified**
+This API has been tested and confirmed to work with:
+- ✅ **All origins** (`Access-Control-Allow-Origin: *`)
+- ✅ **All methods** (GET, POST, PUT, DELETE)
+- ✅ **Standard headers** (Content-Type, Authorization)
+- ✅ **No proxy required** - Direct frontend integration
 
 ---
 
@@ -32,6 +39,35 @@ Before integrating, test these URLs in your browser:
 
 ---
 
+## 🧪 **Live API Testing**
+
+### **Quick Test in Browser Console**
+Open your browser's developer console and run:
+```javascript
+// Test API health
+fetch('https://aniwatch-api-v1a6.onrender.com/api/health')
+  .then(response => response.json())
+  .then(data => console.log('✅ API Status:', data));
+
+// Test search functionality
+fetch('https://aniwatch-api-v1a6.onrender.com/api/search?q=naruto')
+  .then(response => response.json())
+  .then(data => console.log('🔍 Search Results:', data));
+
+// Test homepage data
+fetch('https://aniwatch-api-v1a6.onrender.com/api/homepage')
+  .then(response => response.json())
+  .then(data => console.log('🏠 Homepage Data:', data));
+```
+
+### **⚠️ Render Free Tier Notice**
+This API is hosted on Render's free tier:
+- **Cold Start**: First request after 15 minutes of inactivity may take 50+ seconds
+- **Solution**: Implement loading states and retry logic in your frontend
+- **Production**: Consider upgrading to paid plan for instant responses
+
+---
+
 ## 🛠️ **Integration Examples**
 
 ### **1. Vanilla JavaScript**
@@ -39,7 +75,7 @@ Before integrating, test these URLs in your browser:
 ```javascript
 class AnimeAPI {
   constructor() {
-    this.baseURL = 'https://your-app-name.railway.app/api';
+    this.baseURL = 'https://aniwatch-api-v1a6.onrender.com/api';
   }
 
   async request(endpoint) {
@@ -87,7 +123,7 @@ api.getHomepage()
 
 #### **API Service (api.js)**
 ```javascript
-const API_BASE_URL = 'https://your-app-name.railway.app/api';
+const API_BASE_URL = 'https://aniwatch-api-v1a6.onrender.com/api';
 
 export const animeAPI = {
   async getHomepage() {
@@ -183,7 +219,7 @@ export default AnimeHomepage;
 </template>
 
 <script>
-const API_BASE_URL = 'https://your-app-name.railway.app/api';
+const API_BASE_URL = 'https://aniwatch-api-v1a6.onrender.com/api';
 
 export default {
   name: 'AnimeHomepage',
