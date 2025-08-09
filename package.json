@@ -1,0 +1,32 @@
+{
+  "name": "aniwatch-api-server",
+  "version": "1.0.0",
+  "description": "Aniwatch API Server for Frontend Integration",
+  "main": "deploy-server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node deploy-server.js",
+    "dev": "node deploy-server.js",
+    "build": "echo 'No build step required'",
+    "test": "echo 'No tests specified'"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "axios": "^1.7.9",
+    "cheerio": "1.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "anime",
+    "api",
+    "scraper",
+    "aniwatch",
+    "express",
+    "railway"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}
